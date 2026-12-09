@@ -1,0 +1,44 @@
+// Power BI DAX Measures for Telecom Usage & Plan Upgrade Dashboard
+// Create a dedicated "_Measures" table in Power BI and add these measures.
+
+Total Subscribers = 
+COUNTROWS(fact_customer_usage)
+
+High Utilization Customers = 
+CALCULATE(
+    COUNTROWS(fact_customer_usage),
+    fact_customer_usage[high_utilization_flag] = 1
+)
+
+High Utilization Share % = 
+DIVIDE([High Utilization Customers], [Total Subscribers], 0)
+
+Avg Data Utilization % = 
+AVERAGE(fact_customer_usage[data_usage_pct])
+
+Avg Call Utilization % = 
+AVERAGE(fact_customer_usage[call_usage_pct])
+
+Total Monthly Revenue = 
+SUM(fact_customer_usage[total_monthly_bill])
+
+Total Overage Revenue = 
+SUM(fact_customer_usage[overage_fee])
+
+Upgrade Candidates = 
+CALCULATE(
+    COUNTROWS(fact_customer_usage),
+    fact_customer_usage[upgrade_priority] IN {"High", "Medium"}
+)
+
+Avg Upgrade Probability = 
+CALCULATE(
+    AVERAGE(fact_customer_usage[upgrade_probability]),
+    fact_customer_usage[current_plan] <> "Unlimited"
+)
+
+Projected Monthly Fee Uplift = 
+SUM(fact_customer_usage[projected_fee_uplift])
+
+Projected Annual Uplift = 
+[Projected Monthly Fee Uplift] * 12

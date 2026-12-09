@@ -1,0 +1,5 @@
+plan_name,monthly_fee,data_limit_gb,call_limit_mins,next_upgrade_plan
+Basic,25,10,300,Standard
+Standard,45,30,800,Plus
+Plus,65,75,1800,Unlimited
+Unlimited,85,150,4000,None

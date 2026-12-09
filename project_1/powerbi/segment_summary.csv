@@ -1,0 +1,4 @@
+segment,customers,avg_data_usage_pct,avg_call_usage_pct,avg_overage_fee,avg_upgrade_prob,upgrade_candidates
+High-Utilization Heavy Users,169,135.29,124.41,41.52,0.73,128
+Low-Usage Savers,494,48.59,43.52,2.08,0.11,11
+Steady Mainstream,537,88.96,85.45,4.55,0.23,57
